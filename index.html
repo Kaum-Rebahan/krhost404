@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KR Host 404 | Digital Solution for Education & Business</title>
+  <meta name="description" content="KR Host 404 adalah mitra transformasi digital untuk sekolah, bisnis, SIM Sekolah, inventaris bengkel, sarpras, e-commerce, POS, dan website company profile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #0d0d0f;
+      --card: rgba(255,255,255,.065);
+      --card-2: rgba(255,255,255,.095);
+      --text: #f8fafc;
+      --muted: #a3a3a3;
+      --line: rgba(255,255,255,.12);
+      --primary: #ffffff;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --warning: #facc15;
+      --shadow: 0 30px 80px rgba(0,0,0,.45);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(56,189,248,.16), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(34,197,94,.14), transparent 28%),
+        radial-gradient(circle at 50% 90%, rgba(250,204,21,.09), transparent 28%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .pattern {
+      position: fixed;
+      inset: 0;
+      opacity: .045;
+      pointer-events: none;
+      background-image:
+        linear-gradient(45deg, transparent 45%, #fff 46%, #fff 48%, transparent 49%),
+        radial-gradient(circle, transparent 46%, #fff 47%, #fff 49%, transparent 50%);
+      background-size: 120px 120px, 120px 120px;
+      background-position: 0 0, 60px 60px;
+      z-index: -2;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 36px));
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      background: rgba(5,5,5,.72);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #fff, #777);
+      color: #000;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      color: #000;
+      background: #fff;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(255,255,255,.12); }
+    .btn-ghost { background: rgba(255,255,255,.06); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 150px 0 80px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: #d4d4d4;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 8px rgba(34,197,94,.12);
+    }
+
+    h1 {
+      font-size: clamp(43px, 8vw, 90px);
+      line-height: .92;
+      letter-spacing: -.075em;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff, #9ca3af, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.8;
+      max-width: 700px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-card {
+      position: relative;
+      min-height: 520px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)),
+        rgba(255,255,255,.035);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 24px;
+    }
+
+    .terminal {
+      background: rgba(0,0,0,.7);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #d1fae5;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .dots { display: flex; gap: 7px; margin-bottom: 14px; }
+    .dots span { width: 11px; height: 11px; border-radius: 50%; background: #666; }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--line);
+    }
+    .mini-card strong { font-size: 25px; display: block; }
+    .mini-card span { color: var(--muted); font-size: 13px; }
+
+    section { padding: 100px 0; }
+    .section-head { max-width: 780px; margin-bottom: 42px; }
+    .eyebrow { color: var(--accent); font-weight: 900; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; margin-bottom: 14px; }
+    h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1; letter-spacing: -.055em; margin-bottom: 18px; }
+    .section-head p { color: var(--muted); font-size: 18px; line-height: 1.75; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card, .project-card, .contact-card {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--line);
+      transition: .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:hover, .project-card:hover, .contact-card:hover {
+      transform: translateY(-7px);
+      background: var(--card-2);
+      border-color: rgba(255,255,255,.25);
+    }
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.1);
+      border: 1px solid var(--line);
+      font-size: 27px;
+      margin-bottom: 22px;
+    }
+    .service-card h3, .project-card h3 { font-size: 22px; margin-bottom: 12px; letter-spacing: -.03em; }
+    .service-card p, .project-card p, .contact-card p { color: var(--muted); line-height: 1.75; }
+    .list { margin-top: 20px; display: grid; gap: 10px; color: #ddd; font-size: 14px; }
+    .list li { list-style: none; display: flex; gap: 9px; align-items: flex-start; }
+    .list li::before { content: '✓'; color: var(--accent); font-weight: 900; }
+
+    .about {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .about-box {
+      padding: 36px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+    }
+    .about-box p { color: var(--muted); line-height: 1.85; margin-top: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .tech-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tech {
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--line);
+      color: #e5e5e5;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .project-card { min-height: 310px; display: flex; flex-direction: column; }
+    .project-card .tag { margin-top: auto; padding-top: 22px; color: var(--accent-2); font-weight: 800; font-size: 14px; }
+
+    .cta {
+      padding: 58px;
+      border-radius: 36px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34,197,94,.2), transparent 32%),
+        radial-gradient(circle at 80% 40%, rgba(56,189,248,.18), transparent 30%),
+        rgba(255,255,255,.07);
+      text-align: center;
+    }
+    .cta p { color: var(--muted); max-width: 720px; margin: 0 auto 28px; line-height: 1.8; font-size: 18px; }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .contact-card h3 { font-size: 17px; margin-bottom: 8px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: .7s ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about { grid-template-columns: 1fr; }
+      .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        border-radius: 24px;
+        background: rgba(5,5,5,.96);
+        border: 1px solid var(--line);
+        flex-direction: column;
+        display: none;
+      }
+      .nav-links.active { display: flex; }
+      .menu-btn { display: block; }
+      .hero-card { min-height: auto; }
+      .cta { padding: 36px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pattern"></div>
+
+  <nav class="navbar">
+    <a href="#home" class="brand">
+      <div class="logo">KR</div>
+      <span>KR Host 404</span>
+    </a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">Tentang</a>
+      <a href="#services">Layanan</a>
+      <a href="#tech">Teknologi</a>
+      <a href="#projects">Portfolio</a>
+      <a href="#contact">Kontak</a>
+      <a class="btn btn-primary" href="https://wa.me/628xxxxxxxxxx" target="_blank">Konsultasi</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="badge"><span class="pulse"></span> Digital Solution for Education & Business</div>
+        <h1>Membangun Sistem Digital <span class="gradient-text">Modern & Terintegrasi</span></h1>
+        <p>
+          KR Host 404 membantu sekolah, institusi pendidikan, UMKM, dan unit bisnis membangun sistem informasi, inventaris, e-commerce, POS, dan website profesional yang cepat, aman, dan mudah digunakan.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Lihat Portfolio</a>
+          <a href="#services" class="btn btn-ghost">Jelajahi Layanan</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="terminal">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div>&gt; init KR-HOST-404</div>
+          <div>&gt; build SIM Sekolah...</div>
+          <div>&gt; connect Database...</div>
+          <div>&gt; deploy Website...</div>
+          <div>&gt; status: <span style="color:#22c55e">ONLINE</span></div>
+        </div>
+        <div class="dash-grid">
+          <div class="mini-card"><strong>10+</strong><span>Jenis Sistem</span></div>
+          <div class="mini-card"><strong>24/7</strong><span>Monitoring</span></div>
+          <div class="mini-card"><strong>100%</strong><span>Responsive</span></div>
+          <div class="mini-card"><strong>Secure</strong><span>Data Protection</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container about">
+        <div class="about-box reveal">
+          <div class="eyebrow">Tentang Kami</div>
+          <h2>KR Host 404</h2>
+          <p>
+            Kami bukan sekadar pengembang perangkat lunak. Kami adalah mitra strategis yang fokus pada penyederhanaan birokrasi sekolah dan penguatan operasional unit usaha melalui teknologi yang tepat guna.
+          </p>
+          <p>
+            Solusi kami dirancang agar mudah dipakai, cepat diakses, serta relevan dengan kebutuhan administrasi pendidikan, akreditasi, inventaris, dan bisnis modern.
+          </p>
+        </div>
+        <div class="about-box reveal">
+          <div class="stats">
+            <div class="mini-card"><strong>SIM</strong><span>Sistem Informasi Manajemen Sekolah</span></div>
+            <div class="mini-card"><strong>POS</strong><span>Sistem Kasir & Toko Online</span></div>
+            <div class="mini-card"><strong>Asset</strong><span>Inventaris Bengkel & Sarpras</span></div>
+            <div class="mini-card"><strong>Web</strong><span>Landing Page & Company Profile</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Layanan Unggulan</div>
+          <h2>Solusi Digital Terintegrasi</h2>
+          <p>Kami menghadirkan layanan digital untuk kebutuhan sekolah, bisnis, dan UMKM dengan fitur yang praktis dan siap dikembangkan.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="service-card reveal">
+            <div class="icon">🎓</div>
+            <h3>SIM Sekolah</h3>
+            <p>Platform administrasi sekolah terpadu untuk data siswa, guru, alumni, akademik, dan informasi sekolah.</p>
+            <ul class="list">
+              <li>Manajemen Data Siswa & Alumni</li>
+              <li>Tracer Study</li>
+              <li>Administrasi Guru & Staf</li>
+              <li>Dashboard Akademik</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="icon">🛠️</div>
+            <h3>Inventaris Bengkel & Sarpras</h3>
+            <p>Sistem kendali aset untuk sekolah, SMK, bengkel praktik, dan fasilitas sarana prasarana.</p>
+            <ul class="list">
+              <li>Digitalisasi Aset</li>
+              <li>Peminjaman Alat</li>
+              <li>Stok Bahan Habis Pakai</li>
+              <li>Laporan Real-Time</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="icon">🛒</div>
+            <h3>E-Commerce & Web Bisnis</h3>
+            <p>Mendukung unit usaha sekolah, Business Center, UMKM, dan brand bisnis agar tampil profesional online.</p>
+            <ul class="list">
+              <li>Landing Page Profesional</li>
+              <li>Company Profile</li>
+              <li>Sistem Kasir POS</li>
+              <li>Toko Online</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Tech Stack</div>
+          <h2>Teknologi yang Digunakan</h2>
+          <p>Website dan aplikasi dibangun menggunakan teknologi modern, ringan, responsif, dan mudah dikembangkan.</p>
+        </div>
+        <div class="tech-wrap reveal">
+          <span class="tech">HTML5</span>
+          <span class="tech">CSS3</span>
+          <span class="tech">JavaScript</span>
+          <span class="tech">Bootstrap</span>
+          <span class="tech">Tailwind CSS</span>
+          <span class="tech">React.js</span>
+          <span class="tech">PHP Native</span>
+          <span class="tech">Laravel</span>
+          <span class="tech">Node.js</span>
+          <span class="tech">MySQL</span>
+          <span class="tech">SQLite</span>
+          <span class="tech">GitHub Pages</span>
+          <span class="tech">VPS Linux</span>
+          <span class="tech">Nginx</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Portfolio</div>
+          <h2>Contoh Project</h2>
+          <p>Beberapa jenis project yang dapat dikembangkan sesuai kebutuhan instansi atau bisnis Anda.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="project-card reveal">
+            <div class="icon">📚</div>
+            <h3>Sistem Informasi Sekolah</h3>
+            <p>Website administrasi sekolah dengan dashboard, data siswa, guru, alumni, laporan, dan pusat informasi.</p>
+            <div class="tag">Education System</div>
+          </article>
+          <article class="project-card reveal">
+            <div class="icon">⚙️</div>
+            <h3>Inventaris Bengkel SMK</h3>
+            <p>Aplikasi monitoring alat, aset, bahan praktik, peminjaman barang, serta jadwal perawatan mesin.</p>
+            <div class="tag">Asset Management</div>
+          </article>
+          <article class="project-card reveal">
+            <div class="icon">💳</div>
+            <h3>POS & Toko Online</h3>
+            <p>Sistem kasir, manajemen produk, stok barang, laporan transaksi, dan katalog penjualan online.</p>
+            <div class="tag">Business System</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta reveal">
+          <div class="eyebrow">Konsultasi Sekarang</div>
+          <h2>Siap Membuat Sistem Digital?</h2>
+          <p>Konsultasikan kebutuhan sekolah, bisnis, atau project Anda. Kami bantu rancang sistem yang sesuai dengan alur kerja dan target penggunaan.</p>
+          <a href="https://wa.me/628xxxxxxxxxx" target="_blank" class="btn btn-primary">Hubungi via WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Kontak</div>
+          <h2>Hubungi KR Host 404</h2>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card reveal" href="https://wa.me/628xxxxxxxxxx" target="_blank">
+            <h3>WhatsApp</h3>
+            <p>08xxxxxxxxxx</p>
+          </a>
+          <a class="contact-card reveal" href="mailto:yourmail@example.com">
+            <h3>Email</h3>
+            <p>yourmail@example.com</p>
+          </a>
+          <div class="contact-card reveal">
+            <h3>Lokasi</h3>
+            <p>Gisting, Lampung</p>
+          </div>
+          <a class="contact-card reveal" href="https://github.com/username" target="_blank">
+            <h3>GitHub</h3>
+            <p>github.com/username</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> KR Host 404. Building Smart Digital Solutions for Education & Business.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuBtn.textContent = navLinks.classList.contains('active') ? '×' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
