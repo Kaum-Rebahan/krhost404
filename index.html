@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>KR Host 404 | Digital Solution for Education & Business</title>
   <meta name="description" content="KR Host 404 adalah mitra transformasi digital untuk sekolah, bisnis, SIM Sekolah, inventaris bengkel, sarpras, e-commerce, POS, dan website company profile." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -340,11 +341,15 @@
     }
 
     .reveal {
-      opacity: 0;
-      transform: translateY(24px);
+      opacity: 1;
+      transform: none;
       transition: .7s ease;
     }
-    .reveal.show { opacity: 1; transform: translateY(0); }
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .js .reveal.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
       .hero-grid, .about { grid-template-columns: 1fr; }
@@ -369,6 +374,7 @@
   </style>
 </head>
 <body>
+  <script>document.documentElement.classList.add('js');</script>
   <div class="pattern"></div>
 
   <nav class="navbar">
@@ -376,14 +382,14 @@
       <div class="logo">KR</div>
       <span>KR Host 404</span>
     </a>
-    <button class="menu-btn" id="menuBtn">☰</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
     <div class="nav-links" id="navLinks">
       <a href="#about">Tentang</a>
       <a href="#services">Layanan</a>
       <a href="#tech">Teknologi</a>
       <a href="#projects">Portfolio</a>
       <a href="#contact">Kontak</a>
-      <a class="btn btn-primary" href="https://wa.me/628xxxxxxxxxx" target="_blank">Konsultasi</a>
+      <a class="btn btn-primary" href="https://wa.me/6285183061089" target="_blank">Konsultasi</a>
     </div>
   </nav>
 
@@ -595,32 +601,46 @@
   </footer>
 
   <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+      const year = document.getElementById('year');
 
-    menuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      menuBtn.textContent = navLinks.classList.contains('active') ? '×' : '☰';
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', () => {
+          const isActive = navLinks.classList.toggle('active');
+          menuBtn.textContent = isActive ? '×' : '☰';
+          menuBtn.setAttribute('aria-expanded', String(isActive));
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            menuBtn.textContent = '☰';
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      if (year) year.textContent = new Date().getFullYear();
+
+      const revealItems = document.querySelectorAll('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('show');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        revealItems.forEach(el => observer.observe(el));
+      } else {
+        revealItems.forEach(el => el.classList.add('show'));
+      }
     });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuBtn.textContent = '☰';
-      });
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
